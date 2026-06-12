@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Asianajotoimisto Ulla-Riitta Kylli Oy – Asianajopalvelua Hyvinkäällä</title>
+<meta name="description" content="Asianajotoimisto Ulla-Riitta Kylli Oy tarjoaa asiantuntevaa ja luotettavaa oikeudellista neuvontaa ja avustamista Hyvinkäällä. Perintö-, perhe- ja sopimusoikeus." />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="fi_FI" />
+<meta property="og:title" content="Asianajotoimisto Ulla-Riitta Kylli Oy" />
+<meta property="og:description" content="Asiantuntevaa ja luotettavaa asianajopalvelua Hyvinkäällä." />
+<meta property="og:site_name" content="Asianajotoimisto Ulla-Riitta Kylli Oy" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Structured data: helps Google show the firm as a local legal service -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "name": "Asianajotoimisto Ulla-Riitta Kylli Oy",
+  "description": "Asiantuntevaa ja luotettavaa asianajopalvelua Hyvinkäällä.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Uudenmaankatu 2 A",
+    "postalCode": "05800",
+    "addressLocality": "Hyvinkää",
+    "addressCountry": "FI"
+  },
+  "telephone": "+358194330 43",
+  "areaServed": "Hyvinkää",
+  "knowsLanguage": "fi",
+  "memberOf": {
+    "@type": "Organization",
+    "name": "Suomen Asianajajaliitto"
+  }
+}
+</script>
+
+<style>
+:root{
+  /* Palette — "Kylli blue" anchored, on warm legal paper, with a restrained brass seal accent */
+  --ink:        #18222e;   /* primary text */
+  --slate:      #5a6573;   /* secondary text */
+  --blue:       #094282;   /* brand */
+  --blue-deep:  #06305f;   /* hover / accents */
+  --paper:      #f5f2ea;   /* page base */
+  --paper-2:    #fbfaf6;   /* cards */
+  --brass:      #9c7a3c;   /* seal / hairline accent — used sparingly */
+  --hairline:   rgba(9,66,130,0.14);
+  --hairline-2: rgba(24,34,46,0.10);
+
+  --spacing-sm:16px;
+  --spacing-md:28px;
+  --spacing-lg:56px;
+  --spacing-xl:104px;
+
+  --logo-width-desktop:260px;
+  --logo-width-mobile:170px;
+  --badge-size-desktop:84px;
+  --badge-size-mobile:60px;
+
+  --maxw:1080px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Paper + faint engraved seal watermark, CSS-only so the page never depends on an image file */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:-2;
+  background:
+    radial-gradient(1200px 600px at 78% -8%, rgba(9,66,130,0.05), transparent 60%),
+    radial-gradient(900px 500px at -5% 110%, rgba(156,122,60,0.06), transparent 55%),
+    var(--paper);
+}
+.seal-watermark{
+  position:fixed;
+  top:46%; left:50%;
+  width:min(80vw,760px); height:min(80vw,760px);
+  transform:translate(-50%,-50%);
+  z-index:-1;
+  opacity:0.05;
+  pointer-events:none;
+}
+
+/* Engraved certificate frame — the page's signature element */
+.frame{
+  position:fixed; inset:18px; z-index:1200;
+  border:1px solid var(--hairline);
+  pointer-events:none;
+}
+.frame::after{
+  content:""; position:absolute; inset:6px;
+  border:1px solid rgba(156,122,60,0.28);
+}
+.frame .tick{position:absolute;width:14px;height:14px;}
+.frame .tick::before,.frame .tick::after{content:"";position:absolute;background:var(--brass);}
+.frame .tick::before{width:14px;height:1px;top:0;}
+.frame .tick::after{height:14px;width:1px;left:0;}
+.frame .tl{top:-1px;left:-1px;}
+.frame .tr{top:-1px;right:-1px;transform:scaleX(-1);}
+.frame .bl{bottom:-1px;left:-1px;transform:scaleY(-1);}
+.frame .br{bottom:-1px;right:-1px;transform:scale(-1,-1);}
+
+/* ---------- Fixed logo ---------- */
+.logo-fixed{
+  position:fixed; top:32px; left:36px; z-index:1500;
+  background:rgba(251,250,246,0.94);
+  padding:12px 16px; border:1px solid var(--hairline);
+  box-shadow:0 14px 36px rgba(20,30,40,0.10);
+  transition:padding .25s ease, box-shadow .25s ease;
+}
+.logo-fixed img{width:var(--logo-width-desktop);height:auto;display:block;transition:width .25s ease;}
+.logo-fixed.shrunk{padding:8px 12px;}
+.logo-fixed.shrunk img{width:calc(var(--logo-width-desktop) * 0.72);}
+
+/* ---------- Layout ---------- */
+.wrapper{max-width:var(--maxw);margin:0 auto;padding:200px 56px var(--spacing-xl);}
+
+.eyebrow{
+  font-size:12px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--brass); font-weight:600; margin:0;
+}
+.rule{height:1px;width:54px;background:var(--brass);opacity:.7;margin:18px auto;}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;margin-bottom:var(--spacing-xl);}
+.hero-inner{max-width:760px;margin:0 auto;}
+.firm{
+  font-family:'Spectral',Georgia,serif;
+  font-weight:500;
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.06;
+  letter-spacing:-0.4px;
+  color:var(--blue);
+  margin:14px 0 6px;
+}
+.firm .pre{display:block;font-size:0.42em;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate);font-weight:600;font-family:'Inter',sans-serif;margin-bottom:12px;}
+.hero h1{
+  font-family:'Spectral',Georgia,serif;
+  font-weight:400; font-style:italic;
+  font-size:clamp(18px,2.2vw,22px);
+  color:var(--ink); line-height:1.4;
+  margin:22px auto 0; max-width:540px;
+}
+.hero p{
+  font-size:16.5px; line-height:1.7; color:var(--slate);
+  max-width:560px; margin:22px auto 0; font-weight:300;
+}
+
+/* ---------- Section headings ---------- */
+.section-head{text-align:center;margin-bottom:var(--spacing-lg);}
+.section-head h2{
+  font-family:'Spectral',Georgia,serif;font-weight:500;
+  font-size:clamp(23px,2.9vw,30px);color:var(--blue);
+  margin:12px 0 0;
+}
+
+/* ---------- Services ---------- */
+.services{margin-bottom:var(--spacing-xl);}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:860px;margin:0 auto;}
+.service-card{
+  background:var(--paper-2); border:1px solid var(--hairline-2);
+  padding:26px 26px 24px; display:flex; gap:18px; align-items:flex-start;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(12,18,26,0.08);border-color:var(--hairline);}
+.medallion{
+  flex:0 0 52px;width:52px;height:52px;border-radius:50%;
+  border:1px solid rgba(156,122,60,0.45);
+  display:flex;align-items:center;justify-content:center;color:var(--blue);
+  background:radial-gradient(circle at 50% 38%, rgba(9,66,130,0.05), transparent 70%);
+}
+.medallion svg{width:24px;height:24px;}
+.service-title{font-family:'Spectral',serif;font-size:18.5px;font-weight:500;color:var(--ink);margin:2px 0 7px;}
+.service-desc{font-size:14.5px;line-height:1.55;color:var(--slate);margin:0;font-weight:300;}
+.services-grid > .service-card:last-child{grid-column:1 / -1;justify-self:center;max-width:431px;}
+
+/* ---------- Contact ---------- */
+.contact{text-align:center;}
+.contact-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+  max-width:720px;margin:0 auto;
+}
+.contact-item{padding:8px;}
+.contact-item .k{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--brass);font-weight:600;margin-bottom:8px;}
+.contact-item a,.contact-item .v{font-size:15px;color:var(--ink);text-decoration:none;line-height:1.5;}
+.contact-item a:hover{color:var(--blue);text-decoration:underline;}
+.membership{
+  margin-top:var(--spacing-lg);font-size:13px;letter-spacing:1px;
+  text-transform:uppercase;color:var(--slate);font-weight:500;
+}
+footer{text-align:center;padding-top:var(--spacing-lg);font-size:12px;color:#9aa0a8;}
+
+/* ---------- Badge ---------- */
+.badge-fixed{
+  position:fixed;right:34px;bottom:34px;z-index:1400;
+  background:rgba(251,250,246,0.94);padding:8px;
+  border:1px solid var(--hairline);box-shadow:0 14px 36px rgba(20,30,40,0.10);
+}
+.badge-fixed img{width:var(--badge-size-desktop);height:auto;display:block;}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+  .reveal{opacity:1;transform:none;}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  :root{--logo-width-desktop:var(--logo-width-mobile);--badge-size-desktop:var(--badge-size-mobile);}
+  .frame{inset:10px;}
+  .logo-fixed{top:18px;left:16px;padding:9px 12px;}
+  .wrapper{padding:150px 22px 80px;}
+  .services-grid{grid-template-columns:1fr;gap:14px;max-width:520px;}
+  .services-grid > .service-card:last-child{max-width:none;}
+  .contact-grid{grid-template-columns:1fr;gap:22px;}
+  .badge-fixed{right:12px;bottom:12px;padding:6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- engraved seal watermark (CSS background substitute, no image dependency) -->
+<svg class="seal-watermark" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="100" cy="100" r="96" fill="none" stroke="#094282" stroke-width="0.6"/>
+  <circle cx="100" cy="100" r="86" fill="none" stroke="#094282" stroke-width="0.6"/>
+  <g fill="none" stroke="#094282" stroke-width="0.6">
+    <path d="M100 46v108M64 70h72"/>
+    <path d="M64 70l-12 26h24z"/>
+    <path d="M136 70l-12 26h24z"/>
+    <path d="M88 154h24M94 154v-8h12v8"/>
+  </g>
+</svg>
+
+<!-- certificate frame -->
+<div class="frame" aria-hidden="true">
+  <span class="tick tl"></span><span class="tick tr"></span>
+  <span class="tick bl"></span><span class="tick br"></span>
+</div>
+
+<!-- Fixed firm logo -->
+<div class="logo-fixed" id="firmLogo" role="img" aria-label="Asianajotoimisto Ulla-Riitta Kylli Oy">
+  <img src="logo.svg" alt="Asianajotoimisto Ulla-Riitta Kylli Oy">
+</div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero reveal" aria-labelledby="firm-name">
+    <div class="hero-inner">
+      <p class="eyebrow">Hyvinkää</p>
+      <div class="firm" id="firm-name"><span class="pre">Asianajotoimisto</span>Ulla-Riitta Kylli Oy</div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1>Asiantuntevaa ja luotettavaa asianajopalvelua</h1>
+      <p>
+        Tarjoamme yksilöllistä ja huolellista oikeudellista neuvontaa ja avustamista.
+        Palvelemme asiakkaitamme luottamuksellisesti ja ammattitaidolla.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services reveal" aria-labelledby="services-title">
+    <div class="section-head">
+      <h2 id="services-title">Palvelut</h2>
+    </div>
+
+    <div class="services-grid" role="list">
+
+      <!-- Perintö- ja jäämistöasiat -->
+      <div class="service-card" role="listitem">
+        <div class="medallion" aria-hidden="true">
+          <!-- scales of justice -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M12 7l-1 .2M5 7l-2.5 5a3 3 0 0 0 5 0L5 7zM19 7l-2.5 5a3 3 0 0 0 5 0L19 7z"/></svg>
+        </div>
+        <div>
+          <div class="service-title">Perintö- ja jäämistöasiat</div>
+          <p class="service-desc">Asiantuntevaa neuvontaa ja asiakirjojen laadintaa perunkirjoitus-, perintö- ja testamenttiasioissa.</p>
+        </div>
+      </div>
+
+      <!-- Perheoikeus -->
+      <div class="service-card" role="listitem">
+        <div class="medallion" aria-hidden="true">
+          <!-- family -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="2.4"/><circle cx="16" cy="7" r="2.4"/><path d="M3.5 20c0-2.8 2-4.6 4.5-4.6s4.5 1.8 4.5 4.6M12.5 20c.3-2.5 2-4 4-4 2.3 0 4 1.8 4 4.6"/></svg>
+        </div>
+        <div>
+          <div class="service-title">Perheoikeus</div>
+          <p class="service-desc">Neuvontaa ja edustusta sekä asiakirjojen laadintaa perheoikeudellisissa asioissa.</p>
+        </div>
+      </div>
+
+      <!-- Sovittelu & neuvottelut -->
+      <div class="service-card" role="listitem">
+        <div class="medallion" aria-hidden="true">
+          <!-- handshake -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7 8.5 9.4a1.6 1.6 0 0 0 0 2.3 1.6 1.6 0 0 0 2.3 0l1.2-1.2 3.3 3.2a1.5 1.5 0 0 1-2.2 2.1M13 17l1.4 1.3a1.5 1.5 0 0 0 2.2-2"/><path d="M16.6 15.3a1.5 1.5 0 0 0 2.2-2.1l-4-4-2 .6-2.8-1.7L7 9.5"/><path d="M3 7.5 6 6l3 2M21 7.5 18 6l-3 2"/></svg>
+        </div>
+        <div>
+          <div class="service-title">Sovittelu &amp; neuvottelut</div>
+          <p class="service-desc">Edustusta ja sovittelun tukea riitatilanteissa ennen oikeustoimia.</p>
+        </div>
+      </div>
+
+      <!-- Sopimusoikeus -->
+      <div class="service-card" role="listitem">
+        <div class="medallion" aria-hidden="true">
+          <!-- document + signature -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8 16c1-1.2 1.8-1.2 2.6 0 .8 1.2 1.6 1.2 2.6 0s1.8-1 2.8-.3"/></svg>
+        </div>
+        <div>
+          <div class="service-title">Sopimusoikeus</div>
+          <p class="service-desc">Laadimme ja arvioimme sopimuksia sekä avustamme muissa sopimusasioissa.</p>
+        </div>
+      </div>
+
+      <!-- Muut oikeudelliset toimeksiannot -->
+      <div class="service-card" role="listitem">
+        <div class="medallion" aria-hidden="true">
+          <!-- classical column -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M5 6 12 3l7 3M6 6v11M10 6v11M14 6v11M18 6v11M4 20h16M4 17h16"/></svg>
+        </div>
+        <div>
+          <div class="service-title">Muut oikeudelliset toimeksiannot</div>
+          <p class="service-desc">Yleistä oikeudellista neuvontaa ja edustusta sekä asiakirjojen laadintaa eri toimeksiannoissa.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact reveal" aria-labelledby="contact-title">
+    <div class="section-head">
+      <p class="eyebrow">Ota yhteyttä</p>
+      <h2 id="contact-title">Yhteystiedot</h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="k">Osoite</div>
+        <span class="v">Uudenmaankatu 2 A<br>05800 Hyvinkää</span>
+      </div>
+      <div class="contact-item">
+        <div class="k">Puhelin</div>
+        <span class="v">019 433 043</span>
+      </div>
+      <div class="contact-item">
+        <div class="k">Sähköposti</div>
+        <span class="v">toimisto (at) kylli.fi</span>
+      </div>
+    </div>
+
+    <div class="membership">Suomen Asianajajien jäsen</div>
+  </section>
+
+  <footer>© 2026 Asianajotoimisto Ulla-Riitta Kylli Oy</footer>
+  <!-- Päivitetty: 13.2.2026 -->
+</div>
+
+<!-- Official badge -->
+<div class="badge-fixed" role="img" aria-label="Asianajaja-yhteisömerkki">
+  <img src="Asianajaja-yhteisomerkki-SININEN-RGB-PNG.png" alt="Asianajaja-yhteisömerkki">
+</div>
+
+<script>
+(function(){
+  /* Shrink-on-scroll logo */
+  var logo=document.getElementById('firmLogo'), threshold=90, ticking=false;
+  function onScroll(){ logo.classList.toggle('shrunk', window.scrollY>threshold); }
+  onScroll();
+  window.addEventListener('scroll',function(){
+    if(!ticking){window.requestAnimationFrame(function(){onScroll();ticking=false;});ticking=true;}
+  },{passive:true});
+
+  /* Email assembled in JS to reduce scraping, but fully clickable */
+  /* removed: contact details are plain text by request */
+
+  /* Scroll reveal (respects reduced motion via CSS) */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+    },{threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+})();
+</script>
+<script data-goatcounter="https://jukkatech.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
